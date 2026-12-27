@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { io } from 'socket.io-client';
 import GameScene from '../game/GameScene.jsx';
 
-const SERVER = import.meta.env.VITE_SERVER_URL || `${location.protocol}//${location.hostname}:3001`;
+const SERVER = import.meta.env.VITE_SERVER_URL || location.origin;
 export default function App(){
   const socketRef=useRef(null); const [connected,setConnected]=useState(false); const [screen,setScreen]=useState('menu');
   const [roomCode,setRoomCode]=useState(''); const [myId,setMyId]=useState(''); const [slot,setSlot]=useState(0); const [state,setState]=useState(null); const [message,setMessage]=useState(''); const [settings,setSettings]=useState('High');
