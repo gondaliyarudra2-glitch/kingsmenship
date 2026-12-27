@@ -4,6 +4,7 @@ import { Server } from 'socket.io';
 import { randomBytes } from 'node:crypto';
 
 const app = express();
+app.use(express.static(resolve('dist')));
 app.get('/health', (_, res) => res.json({ ok: true, game: 'Kings of the Arena', protocol: 1 }));
 const httpServer = createServer(app);
 const io = new Server(httpServer, { cors: { origin: process.env.CLIENT_ORIGIN?.split(',') || '*', methods: ['GET','POST'] }, pingInterval: 5000, pingTimeout: 10000 });
